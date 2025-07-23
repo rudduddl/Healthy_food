@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
@@ -6,9 +7,9 @@ const expressSession = require("express-session");
 const member = require("./routes/member");
 const receipe = require("./routes/receipe");
 const disease = require("./routes/disease");
-const mongodb = require("./src/mongodb");
+const mongodb = require("./config/mongodb");
 
-app.set("port", process.env.PORT || 3000);
+app.set("port", process.env.PORT);
 app.set("view engine", "ejs");
 app.set("views", __dirname + "/views");
 

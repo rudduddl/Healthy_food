@@ -2,7 +2,7 @@ const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const bcrypt = require("bcrypt");
 
 const uri =
-  "mongodb+srv://admin:admin@cluster0.qpfrt.mongodb.net/Cluster0?retryWrites=true&w=majority";
+  process.env.DB_URI;
 const client = new MongoClient(uri, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
@@ -10,6 +10,7 @@ const client = new MongoClient(uri, {
 });
 const db = client.db("mydb");
 
+console.log("DB_URI =", process.env.DB_URI);
 connect();
 
 //몽고DB 접속

@@ -1,7 +1,7 @@
 const request = require("request");
 
-const authKey = "17a73ba1c7834146aa7e";
-const serviceId = "COOKRCP01";
+const authKey = process.env.AUTH_KEY;
+const serviceId = process.env.SERVICE_ID;
 const dataType = "json";
 const startIdx = 1;
 const endIdx = 10;
